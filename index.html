@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity for Seniors: Navigating the Web Safely</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for visual aids -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for high legibility -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#e0f2fe',
+                            DEFAULT: '#0284c7', // Accessible, reassuring blue
+                            dark: '#0369a1',
+                        },
+                        warning: '#ea580c',
+                        textMain: '#1e293b', // High contrast text
+                        textSoft: '#334155'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles prioritizing readability for seniors */
+        body {
+            font-size: 1.125rem; /* 18px base size for better visibility */
+            line-height: 1.75;
+            color: #1e293b;
+            background-color: #f8fafc;
+        }
+        
+        /* Custom styling for realistic mock examples */
+        .mock-phone {
+            border: 8px solid #cbd5e1;
+            border-radius: 2rem;
+            background: white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Smooth accordion transitions */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-content.active {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand text-white p-2 rounded-lg">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-brand-dark">Digital Safety</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8 text-lg font-medium">
+                    <a href="#introduction" class="text-textSoft hover:text-brand transition-colors">Introduction</a>
+                    <a href="#scams" class="text-textSoft hover:text-brand transition-colors">Common Scams</a>
+                    <a href="#passwords" class="text-textSoft hover:text-brand transition-colors">Passwords</a>
+                    <a href="#browsing" class="text-textSoft hover:text-brand transition-colors">Safe Browsing</a>
+                    <a href="#glossary" class="text-textSoft hover:text-brand transition-colors">Glossary</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-textMain hover:text-brand focus:outline-none p-2" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-2 text-lg">
+            <a href="#introduction" class="block px-3 py-2 rounded-md hover:bg-brand-light text-textMain mobile-link">Introduction</a>
+            <a href="#scams" class="block px-3 py-2 rounded-md hover:bg-brand-light text-textMain mobile-link">Common Scams</a>
+            <a href="#passwords" class="block px-3 py-2 rounded-md hover:bg-brand-light text-textMain mobile-link">Passwords</a>
+            <a href="#browsing" class="block px-3 py-2 rounded-md hover:bg-brand-light text-textMain mobile-link">Safe Browsing</a>
+            <a href="#glossary" class="block px-3 py-2 rounded-md hover:bg-brand-light text-textMain mobile-link">Glossary</a>
+        </div>
+    </nav>
+
+    <header class="bg-brand-light py-16 md:py-24 border-b border-blue-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-brand-dark mb-6 tracking-tight">
+                Navigating the Digital World with Confidence
+            </h1>
+            <p class="text-xl md:text-2xl text-textSoft max-w-3xl mx-auto mb-8 leading-relaxed">
+                A straightforward, accessible guide designed to help you safeguard your personal information and enjoy the internet securely.
+            </p>
+            <a href="#introduction" class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-xl font-medium py-4 px-8 rounded-full shadow-lg transition-transform transform hover:-translate-y-1">
+                Begin Learning <i class="fa-solid fa-arrow-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <section id="introduction" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/2">
+                    <div class="bg-blue-50 p-4 rounded-2xl inline-block mb-4">
+                        <i class="fa-solid fa-house-lock text-4xl text-brand"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-textMain mb-6">Why Online Safety Matters</h2>
+                    <div class="prose prose-lg text-textSoft space-y-4">
+                        <p>
+                            In contemporary society, the internet serves as an extraordinary tool that enables us to connect with loved ones, manage our finances, and access limitless information. <strong>However</strong>, alongside these remarkable benefits, the digital landscape also harbors certain risks that necessitate our attention.
+                        </p>
+                        <p>
+                            Consequently, understanding how to protect yourself online is not merely optional; it is absolutely vital. Just as you would invariably lock the front door of your physical home to deter intruders, you must establish similar boundaries to safeguard your digital presence. 
+                        </p>
+                        <p>
+                            In this presentation, I will thoroughly explain the most prevalent online threats. Furthermore, I will equip you with practical, straightforward strategies to ensure your personal information remains strictly confidential.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/600x400/0284c7/ffffff?text=Digital+Safety+First" alt="Illustration of digital safety" class="rounded-2xl shadow-xl w-full object-cover border-4 border-white">
+                </div>
+            </div>
+        </section>
+
+        <section id="scams" class="scroll-mt-24 bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+            <div class="text-center mb-12">
+                <span class="text-brand font-bold tracking-wider uppercase text-sm mb-2 block">Recognizing Danger</span>
+                <h2 class="text-3xl font-bold text-textMain">Common Deceptive Practices</h2>
+                <p class="mt-4 text-xl text-textSoft max-w-2xl mx-auto">
+                    Criminals frequently employ psychological manipulation to trick individuals into revealing sensitive information. Let us examine the most widespread method: <strong>Phishing</strong>.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div>
+                    <h3 class="text-2xl font-bold text-brand-dark mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-fish text-brand"></i> What is Phishing?
+                    </h3>
+                    <p class="text-lg text-textSoft mb-4">
+                        Imagine a stranger knocking on your door, wearing a convincing police uniform, but they are actually an impostor seeking to steal your valuables. This scenario perfectly illustrates the concept of "phishing" in the digital realm.
+                    </p>
+                    <p class="text-lg text-textSoft mb-6">
+                        In essence, malicious individuals send deceptive messages that appear to originate from legitimate, trustworthy institutions—such as your bank, the postal service, or even a government agency. Their primary objective is to induce panic, thereby coercing you into clicking a malicious link or providing your credit card details.
+                    </p>
+                    
+                    <div class="bg-orange-50 border-l-4 border-warning p-6 rounded-r-lg">
+                        <h4 class="font-bold text-warning mb-2 text-lg">Crucial Advice:</h4>
+                        <p class="text-textMain text-lg">
+                            Legitimate organizations will <strong>never</strong> contact you unexpectedly to demand your passwords or urge immediate financial transfers. If a message induces a sudden sense of urgency, it is highly probable that it is a scam.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Practical Examples Container -->
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                    <h3 class="text-xl font-bold text-textMain mb-6 text-center">Real-Life Example: The Fake Alert</h3>
+                    
+                    <!-- Mock SMS Interface -->
+                    <div class="mock-phone max-w-xs mx-auto overflow-hidden bg-gray-100">
+                        <div class="bg-gray-200 p-3 text-center border-b border-gray-300 font-semibold text-sm flex justify-between items-center">
+                            <span><i class="fa-solid fa-chevron-left"></i> Messages</span>
+                            <span>Unknown Number</span>
+                            <span><i class="fa-solid fa-circle-info"></i></span>
+                        </div>
+                        <div class="p-4 h-64 flex flex-col justify-end space-y-4">
+                            <div class="bg-white p-4 rounded-2xl rounded-bl-sm shadow-sm text-sm border border-gray-200 text-textMain">
+                                <span class="font-bold text-red-600">URGENT:</span> Your account at National Bank has been temporarily suspended due to suspicious activity. 
+                                <br><br>
+                                To restore your access immediately, please tap the link below and verify your identity:
+                                <br>
+                                <span class="text-blue-600 underline break-all mt-2 block">http://secure-bank-update-alert.com/login</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-sm text-textSoft mt-4 italic">
+                        Notice how the message utilizes fearful language ("suspended", "suspicious activity") to deliberately rush your decision-making process.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="passwords" class="scroll-mt-24">
+            <div class="bg-brand-dark text-white rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+                <!-- Background decoration -->
+                <i class="fa-solid fa-key absolute -right-10 -bottom-10 text-9xl text-white opacity-10"></i>
+                
+                <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6">Fortifying Your Defenses: Passwords</h2>
+                        <p class="text-lg text-blue-100 mb-4 leading-relaxed">
+                            A password functions precisely as the digital key to your personal information. If you utilize a simple, easily guessable key—such as "123456" or the word "password"—criminals can effortlessly unlock your accounts. 
+                        </p>
+                        <p class="text-lg text-blue-100 mb-6 leading-relaxed">
+                            Therefore, to ensure optimal security, experts highly recommend substituting traditional passwords with <strong>"passphrases."</strong> A passphrase is a sequence of words that forms a memorable sentence for you, yet remains entirely unpredictable to automated computer programs.
+                        </p>
+                        
+                        <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/20">
+                            <h3 class="font-semibold text-xl mb-3">Creating a Robust Passphrase:</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check-circle text-green-400 mt-1"></i>
+                                    <span>Combine at least four unrelated words.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check-circle text-green-400 mt-1"></i>
+                                    <span>Incorporate capital letters and punctuation marks.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check-circle text-green-400 mt-1"></i>
+                                    <span>Ensure it is a unique phrase for your most critical accounts (like your email or banking).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-textMain font-bold mb-2">Weak Password Example:</h4>
+                            <div class="flex items-center gap-3 bg-red-50 p-3 rounded-lg border border-red-200">
+                                <i class="fa-solid fa-unlock text-red-500"></i>
+                                <span class="font-mono text-xl text-red-700 tracking-wider">Rover2024</span>
+                            </div>
+                            <p class="text-sm text-textSoft mt-2">Easily deciphered because it uses a common pet name and the current year.</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-textMain font-bold mb-2">Strong Passphrase Example:</h4>
+                            <div class="flex items-center gap-3 bg-green-50 p-3 rounded-lg border border-green-200">
+                                <i class="fa-solid fa-lock text-green-600"></i>
+                                <span class="font-mono text-xl text-green-700 tracking-wider">MyGrandsonLovesBlueberries!</span>
+                            </div>
+                            <p class="text-sm text-textSoft mt-2">Highly secure. It is remarkably long, incredibly difficult for a computer to guess, yet remarkably simple for you to remember.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="browsing" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-textMain mb-8 text-center">Navigating the Internet Safely</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Habit 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textMain mb-3">Inspect the Padlock</h3>
+                    <p class="text-textSoft">
+                        Before inputting any personal data, direct your attention to the top of your screen where the website address is displayed. You should always verify the presence of a small, closed padlock icon. This symbol cryptographically confirms that your connection to the website is private and secure.
+                    </p>
+                </div>
+
+                <!-- Habit 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textMain mb-3">Exercise Caution with Downloads</h3>
+                    <p class="text-textSoft">
+                        Malicious software frequently masquerades as harmless files. Consequently, you must refrain from downloading applications, PDF documents, or images unless you implicitly trust the source. If a pop-up advertisement aggressively insists that you update your computer, simply close the window.
+                    </p>
+                </div>
+
+                <!-- Habit 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-brand-light text-brand rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textMain mb-3">Public Wi-Fi Awareness</h3>
+                    <p class="text-textSoft">
+                        When patronizing cafes or airports, be mindful that public internet connections are generally unsecured. Therefore, it is advisable to avoid conducting sensitive activities, such as online banking or accessing medical records, until you return to the safety of your home network.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="glossary" class="scroll-mt-24 mb-24">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-textMain">Demystifying IT Terminology</h2>
+                    <p class="mt-4 text-xl text-textSoft">
+                        Technology often utilizes confusing jargon. In this section, I will clearly define several fundamental terms to enhance your digital literacy. Click on any term below to reveal its simple explanation.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Glossary Item 1 -->
+                    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                        <button class="w-full text-left px-6 py-5 focus:outline-none flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition-colors accordion-btn" aria-expanded="false">
+                            <span class="font-bold text-xl text-brand-dark">Browser</span>
+                            <i class="fa-solid fa-plus text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-white">
+                            <div class="pb-5 pt-2">
+                                <p class="text-lg text-textSoft">
+                                    <strong>Definition:</strong> A browser is simply the application or program you use to access the internet. It translates computer code into the web pages you can read and interact with.
+                                </p>
+                                <p class="text-lg text-textSoft mt-2">
+                                    <strong>Real-life Example:</strong> Think of the internet as an extensive network of roads. Your browser is the vehicle you drive to navigate these roads and visit different destinations. Popular vehicles (browsers) include Google Chrome, Apple Safari, and Microsoft Edge.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Glossary Item 2 -->
+                    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                        <button class="w-full text-left px-6 py-5 focus:outline-none flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition-colors accordion-btn" aria-expanded="false">
+                            <span class="font-bold text-xl text-brand-dark">Malware</span>
+                            <i class="fa-solid fa-plus text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-white">
+                            <div class="pb-5 pt-2">
+                                <p class="text-lg text-textSoft">
+                                    <strong>Definition:</strong> Malware is a combination of the words "malicious" and "software." It refers to any harmful program designed to disrupt your computer, secretly observe your activities, or steal your information.
+                                </p>
+                                <p class="text-lg text-textSoft mt-2">
+                                    <strong>Real-life Example:</strong> Much like a biological virus that makes your physical body ill, malware is a digital virus that infects your device, causing it to operate poorly or inappropriately share your personal data.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Glossary Item 3 -->
+                    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                        <button class="w-full text-left px-6 py-5 focus:outline-none flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition-colors accordion-btn" aria-expanded="false">
+                            <span class="font-bold text-xl text-brand-dark">Two-Factor Authentication (2FA)</span>
+                            <i class="fa-solid fa-plus text-brand transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6 bg-white">
+                            <div class="pb-5 pt-2">
+                                <p class="text-lg text-textSoft">
+                                    <strong>Definition:</strong> This is a supplementary layer of security. Instead of only asking for a password, a system using 2FA will require a second piece of evidence to verify your identity before granting access.
+                                </p>
+                                <p class="text-lg text-textSoft mt-2">
+                                    <strong>Real-life Example:</strong> When withdrawing money from an ATM, you need two things: your physical bank card (the first factor) and your secret PIN code (the second factor). If a thief steals your card, they still cannot access your money without the PIN. Online 2FA works identically, often by sending a temporary code to your mobile phone.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-textMain text-gray-300 py-12 border-t-4 border-brand">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="mb-6 flex justify-center items-center gap-3">
+                <i class="fa-solid fa-shield-heart text-3xl text-brand"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-4">You are capable of mastering digital safety.</h3>
+            <p class="text-lg max-w-2xl mx-auto mb-8 text-gray-400">
+                Remember, the most effective defense mechanism against cyber threats is simply pausing to think before you click. Whenever you feel uncertain about an email or a website, it is always best to consult a trusted family member or contact the institution directly via phone.
+            </p>
+            <p class="text-sm text-gray-500">
+                Educational Project: Cybersecurity for Seniors &copy; 2026. Designed for accessibility and clarity.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Accordion Logic for Glossary
+        const accordions = document.querySelectorAll('.accordion-btn');
+
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                // Toggle active state on the button
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                
+                // Toggle icon
+                const icon = this.querySelector('i');
+                if (!isExpanded) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                    icon.classList.add('rotate-180');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                    icon.classList.remove('rotate-180');
+                }
+
+                // Toggle content visibility
+                const content = this.nextElementSibling;
+                content.classList.toggle('active');
+                
+                // Optional: Close other accordions
+                accordions.forEach(otherAcc => {
+                    if (otherAcc !== acc && otherAcc.getAttribute('aria-expanded') === 'true') {
+                        otherAcc.setAttribute('aria-expanded', 'false');
+                        const otherIcon = otherAcc.querySelector('i');
+                        otherIcon.classList.remove('fa-minus', 'rotate-180');
+                        otherIcon.classList.add('fa-plus');
+                        otherAcc.nextElementSibling.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
